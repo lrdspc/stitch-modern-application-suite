@@ -1,26 +1,75 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import type { AuthUser, Role } from './session'
-import { trainerUser } from '@/mocks/trainer'
 import { studentUser } from '@/mocks/student'
+import { trainerUser } from '@/mocks/trainer'
 
-type AuthState = {
-  user: AuthUser | null
-  role: Role | null
+export type UserRole = 'student' | 'trainer'
+
+export interface User {
+  id: string
+  name: string
+  email: string
+  avatar?: string
+  role: UserRole
+}
+
+interface AuthState {
+  user: User | null
+  isAuthenticated: boolean
+  role: UserRole | null
+  login: (user: User) => void
+  logout: () => void
+  setRole: (role: UserRole) => void
   loginAsStudent: () => void
   loginAsTrainer: () => void
-  logout: () => void
 }
 
 export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
       user: null,
+      isAuthenticated: false,
       role: null,
-      loginAsStudent: () => set({ user: studentUser, role: 'student' }),
-      loginAsTrainer: () => set({ user: trainerUser, role: 'trainer' }),
-      logout: () => set({ user: null, role: null }),
+      login: (user) =>
+        set({
+          user,
+          isAuthenticated: true,
+          role: user.role,
+        }),
+      logout: () =>
+        set({
+          user: null,
+          isAuthenticated: false,
+          role: null,
+        }),
+      setRole: (role) => set({ role }),
+      loginAsStudent: () =>
+        set({
+          user: {
+            id: studentUser.id,
+            name: studentUser.fullName,
+            email: studentUser.email,
+            avatar: studentUser.avatarUrl,
+            role: 'student',
+          },
+          isAuthenticated: true,
+          role: 'student',
+        }),
+      loginAsTrainer: () =>
+        set({
+          user: {
+            id: trainerUser.id,
+            name: trainerUser.fullName,
+            email: trainerUser.email,
+            avatar: trainerUser.avatarUrl,
+            role: 'trainer',
+          },
+          isAuthenticated: true,
+          role: 'trainer',
+        }),
     }),
-    { name: 'trainflow-auth' },
-  ),
+    {
+      name: 'auth-storage',
+    }
+  )
 )
