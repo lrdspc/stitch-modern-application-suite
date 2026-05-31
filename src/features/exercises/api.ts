@@ -1,0 +1,5 @@
+export const exerciseLibrary = [
+  { id: 'lib-1', name: 'Remada Curvada', group: 'Costas', image: 'https://lh3.googleusercontent.com/aida/ADBb0uh_lDDsXqTUAnfb4TFeZX3U5A5LI7Sd-YjG5WhDD43-TLrlU-nvZlafhg7zev9U8ehwpMjknI2DvI5ieSNGE6bYckm1dnSjiKxKQmSTkVpoP-tU_KwbO5dzOL5t8IvP3C5PTjFGJqnRZg4WiOZuRh4KHXb_NahKikZucCSWNpHy6J_dv4YR7ca80YD4u5IHp_DugS-QJDsI4eGgDm0AKSRLcVwCOE1PdYq2y7tOiIA3XbSDseu4aaOxfB4' },
+  { id: 'lib-2', name: 'Levantamento Terra', group: 'Pernas', image: 'https://lh3.googleusercontent.com/aida/ADBb0uh47zY2QSwf3gS1M8mdDjNsOr3eoYeVTDowOYa23zyMSaEnoOI2ERJUwmX7SsT4_tzsNQ6MptUtPJg_DgQuzSjBySkWpiCiYhx3Df6VEH9rdZLejdOFMXfndWungWEDnl_UiJvlxHND5jZwkrNhaOKYc7D37jKehed9sz46le-2z_mexDx5nFhGoqUrnPM6G8I0hVC26xA3cq-3hi8nDzwmsrmP04BAu99aqRyms0m-raveGRxFMMk8JEk' },
+  { id: 'lib-3', name: 'Desenvolvimento Militar', group: 'Ombros', image: 'https://lh3.googleusercontent.com/aida/ADBb0uiHL0w5AT5urkAB4ZlP6yhH3dIDwIFaTXpkM8s4ds6VkNmb5OPt5aZg8RYUrIWEzrj472xLgUtEKx3h3BmaA_XU0ZR1DnqAIaq6BWqP845f95qMMs1fbStRc5qA63iqim-PC6m74lDZN99ojNcA5Cbz-M5-sXNxI3AqQEqtavapuMrkQ8jdz7QeZupn3TGMxrC9P9lciK1xXmvmXgpuzBRWNtqTMQLlT_Apf_C0limKjkGIZTNqKG5DRc0' },
+]
